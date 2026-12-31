@@ -66,3 +66,29 @@ test('CLI none failure threshold',()=>assert.equal(cli('examples/bundle.json','-
 test('CLI usage error',()=>assert.equal(cli('--not-a-flag').status,2));
 test('CLI directory target excluded and symlink ignored',()=>{const dir=mkdtempSync(join(tmpdir(),'preflight-'));try{writeFileSync(join(dir,'w.json'),JSON.stringify(workflow()));writeFileSync(join(dir,'target.json'),JSON.stringify(target));symlinkSync(join(dir,'w.json'),join(dir,'linked.json'));const r=cli(dir,'--target',join(dir,'target.json'),'--format','json');assert.equal(r.status,0);assert.equal(JSON.parse(r.stdout).counts.workflows,1);}finally{rmSync(dir,{recursive:true,force:true});}});
 test('CLI malformed JSON hides sensitive text',()=>{const dir=mkdtempSync(join(tmpdir(),'preflight-'));try{const path=join(dir,'bad.json');writeFileSync(path,'SECRET_SHOULD_NOT_APPEAR');const r=cli(path);assert.equal(r.status,2);assert.ok(!r.stderr.includes('SECRET_SHOULD_NOT_APPEAR'));}finally{rmSync(dir,{recursive:true,force:true});}});
+
+test('CLI version and help use the installed manifest',()=>{
+  const manifest=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+  const version=cli('--version'), help=cli('--help');
+  assert.equal(version.status,0);
+  assert.equal(help.status,0);
+  assert.equal(version.stdout.trim(),manifest.version);
+  assert.equal(help.stdout.split(/\r?\n/)[0],'n8n-export-preflight '+manifest.version);
+});
+test('aligned target keeps the in-bundle reminder and passes the warning threshold',()=>{
+  const result=cli('examples/bundle.json','--target','examples/target-aligned.json','--format','json','--fail-on','warning');
+  assert.equal(result.status,0);
+  const report=JSON.parse(result.stdout);
+  assert.deepEqual(report.summary,{error:0,warning:0,info:1});
+  assert.equal(report.status.unknown,0);
+  assert.deepEqual(codes(report),['WORKFLOW_REF_IN_BUNDLE']);
+});
+test('an omitted workflow inventory is unverified, an empty one reports absence',()=>{
+  const input=fixture('bundle.json');
+  const inventory=fixture('target-aligned.json');
+  delete inventory.workflowIds;
+  const partial=analyze(input,{target:inventory});
+  assert.ok(codes(partial).includes('TARGET_COVERAGE_INCOMPLETE'));
+  assert.ok(!codes(partial).includes('WORKFLOW_REF_MISSING'));
+  assert.ok(codes(analyze(input,{target:{...inventory,workflowIds:[]}})).includes('WORKFLOW_REF_MISSING'));
+});

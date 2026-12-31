@@ -2,12 +2,14 @@
 
 A dependency-free, offline migration checker for exported n8n workflows. Compare a workflow bundle with a destination inventory before importing it. This is an independent tool and is not affiliated with n8n.
 
+[Try a migration check with two sample destinations](https://github.com/krunal882/n8n-export-preflight/blob/main/docs/MIGRATION.md) · [Share migration feedback](https://github.com/krunal882/n8n-export-preflight/issues/new?template=migration-feedback.yml)
+
 ## Live demo and source
 
 - [Browser checker](https://n8n-export-preflight-krunal.workspace-472288.chatgpt.site)
 - [Download the CLI tarball](https://n8n-export-preflight-krunal.workspace-472288.chatgpt.site/n8n-export-preflight-0.1.0.tgz)
 
-The tool and its MIT-licensed source are public. The npm distribution is [`@krunal-vekariya/n8n-export-preflight`](https://www.npmjs.com/package/@krunal-vekariya/n8n-export-preflight). To install once the version is visible in the registry:
+The tool and its MIT-licensed source are public. The npm distribution is [`@krunal-vekariya/n8n-export-preflight`](https://www.npmjs.com/package/@krunal-vekariya/n8n-export-preflight). Install the published package with Node.js 22 or later.
 
 ```sh
 npm install -g @krunal-vekariya/n8n-export-preflight@0.1.1
@@ -20,7 +22,7 @@ If the npm package-name lookup is temporarily unavailable, install the verified 
 npm install -g https://registry.npmjs.org/@krunal-vekariya/n8n-export-preflight/-/n8n-export-preflight-0.1.1.tgz
 ```
 
-The original v0.1.0 CLI tarball is also available from the demo. Known v0.1.1 cosmetic issue: the CLI help header still prints v0.1.0; the npm package manifest is v0.1.1.
+The original v0.1.0 CLI tarball is also available from the demo. The published npm v0.1.1 CLI prints v0.1.0 for both `--help` and `--version`. Check the installed version with `npm ls -g @krunal-vekariya/n8n-export-preflight --depth=0` for a global install. The source on main reads the version from the package manifest.
 
 ## Quick start
 

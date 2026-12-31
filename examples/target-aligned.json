@@ -1,0 +1,38 @@
+{
+  "credentials": [
+    {
+      "type": "httpHeaderAuth",
+      "id": "old-credential",
+      "name": "Synthetic header"
+    }
+  ],
+  "workflowIds": [
+    "error-handler"
+  ],
+  "nodeTypes": {
+    "n8n-nodes-base.webhook": [
+      2
+    ],
+    "n8n-nodes-base.httpRequest": [
+      4.1,
+      4.2
+    ],
+    "n8n-nodes-base.executeWorkflow": [
+      1.2
+    ],
+    "n8n-nodes-base.executeWorkflowTrigger": [
+      1.1
+    ]
+  },
+  "variables": [
+    "NOTICE_URL"
+  ],
+  "envNames": [],
+  "webhooks": [
+    {
+      "method": "POST",
+      "path": "other-intake",
+      "workflowId": "existing-other-workflow"
+    }
+  ]
+}

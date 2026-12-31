@@ -1,0 +1,42 @@
+name: Migration feedback
+description: Report a check that helped, missed a problem, or raised a false alarm.
+title: "[Migration] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use only generic descriptions and diagnostic codes.
+        Never attach workflows, target files, reports, screenshots, logs, names, paths, IDs or secrets.
+        For a security concern, follow SECURITY.md instead.
+  - type: dropdown
+    id: context
+    attributes:
+      label: What did you check?
+      options:
+        - A real migration
+        - A staging rehearsal
+        - A synthetic example
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Source and destination n8n versions, checker version and interface
+      placeholder: "Use the installed package version for CLI 0.1.1, or specify browser."
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did the checker flag or miss?
+      description: Give a diagnostic code if available. Describe what you verified independently, or say if the result is still unknown.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Did this change your migration steps?
+      description: Describe any action you took, false alarm, or remaining obstacle. Omit customer or organization details.
+  - type: input
+    id: public_usage
+    attributes:
+      label: Optional public example
+      description: If your open-source project already uses this check, you may link a public CI step or documentation page you are authorized to share.

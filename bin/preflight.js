@@ -3,7 +3,8 @@ import { readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
 import { analyze, exitCode, MAX_INPUT_BYTES } from '../src/index.js';
 
-const help = `n8n-export-preflight 0.1.0
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+const help = `n8n-export-preflight ${version}
 
 Usage:
   n8n-export-preflight <workflow.json|directory> [...files] [options]
@@ -38,7 +39,7 @@ function options(args) {
 }
 function main(args) {
   if (args.length===1 && args[0]==='--help') return console.log(help);
-  if (args.length===1 && args[0]==='--version') return console.log('0.1.0');
+  if (args.length===1 && args[0]==='--version') return console.log(version);
   const opts=options(args), skipped=opts.target ? resolve(opts.target) : null;
   const seen=new Set();
   let bytes=0, entries=0;
