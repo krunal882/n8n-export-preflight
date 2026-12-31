@@ -1,0 +1,42 @@
+name: OpenSSF criticality snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/criticality.yml']
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the OpenSSF release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 --proto '=https' \
+            https://github.com/ossf/criticality_score/releases/download/v2.0.4/criticality_score_2.0.4_linux_amd64.tar.gz -o score.tar.gz
+          echo '37adf74be2fdb39cf9da7a419dd53e649dfa7e6b41142bc632a688c18716fdb6  score.tar.gz' | sha256sum --check -
+          tar -xzf score.tar.gz criticality_score
+          ./criticality_score -version
+      - name: Calculate a snapshot using GitHub signals only
+        shell: bash
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ./criticality_score -depsdev-disable -format json "https://github.com/$GITHUB_REPOSITORY" | tee score.json
+          test -s score.json
+          jq -e . score.json >/dev/null
+          {
+            echo '### OpenSSF criticality snapshot'
+            echo 'Default scoring configuration with GitHub data only. The optional deps.dev BigQuery collector is disabled. This is a local calculation, not a published dataset entry.'
+            echo
+            echo '~~~json'
+            jq . score.json
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
