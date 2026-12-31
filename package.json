@@ -1,0 +1,59 @@
+{
+  "name": "@krunal882/n8n-export-preflight",
+  "version": "0.1.0",
+  "description": "Offline migration preflight for n8n workflow exports and target inventories",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "n8n-export-preflight": "./bin/preflight.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "examples",
+    "docs/API.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "demo": "node bin/preflight.js examples/bundle.json --target examples/target.json --fail-on none",
+    "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "n8n",
+    "migration",
+    "workflow",
+    "preflight",
+    "automation",
+    "cli",
+    "offline"
+  ],
+  "devDependencies": {
+    "typescript": "7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krunal882/n8n-export-preflight.git"
+  },
+  "homepage": "https://n8n-export-preflight-krunal.workspace-472288.chatgpt.site",
+  "bugs": {
+    "url": "https://github.com/krunal882/n8n-export-preflight/issues"
+  }
+}

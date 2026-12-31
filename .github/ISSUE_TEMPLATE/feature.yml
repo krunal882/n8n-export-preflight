@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a genuine migration use case
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Real migration problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested check and known limitations
+    validations:
+      required: true

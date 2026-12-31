@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 — initial release candidate
+
+- Offline bundle and target inventory comparison
+- Node type/version, credential, workflow reference, expression variable/environment reference and potential webhook collision checks
+- Basic structural validation and fixed-message redacted reports
+- CLI, TypeScript declarations, browser interface and synthetic fixtures
+- Automated regression tests

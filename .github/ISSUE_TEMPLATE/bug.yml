@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem using synthetic input
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and diagnostic code
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal sanitized reproduction
+      description: Do not attach production exports, secrets, or customer data.
+    validations:
+      required: true

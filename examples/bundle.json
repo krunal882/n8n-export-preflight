@@ -1,0 +1,13 @@
+[
+  {
+    "id":"customer-notice",
+    "name":"Synthetic outbound notice",
+    "nodes":[
+      {"id":"001","name":"Webhook","type":"n8n-nodes-base.webhook","typeVersion":2,"parameters":{"httpMethod":"POST","path":"demo-intake"}},
+      {"id":"002","name":"Send request","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"parameters":{"url":"={{ $vars.NOTICE_URL }}","options":{}},"credentials":{"httpHeaderAuth":{"id":"old-credential","name":"Synthetic header"}}},
+      {"id":"003","name":"Audit","type":"n8n-nodes-base.executeWorkflow","typeVersion":1.2,"parameters":{"workflowId":{"__rl":true,"value":"audit","mode":"list"}}}
+    ],
+    "connections":{"Webhook":{"main":[[{"node":"Send request","type":"main","index":0}]]},"Send request":{"main":[[{"node":"Audit","type":"main","index":0}]]}}
+  },
+  {"id":"audit","name":"Synthetic audit","nodes":[{"id":"a1","name":"Start","type":"n8n-nodes-base.executeWorkflowTrigger","typeVersion":1.1,"parameters":{}}],"connections":{},"settings":{"errorWorkflow":"error-handler"}}
+]

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>n8n Export Preflight</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div class="wrap"><span class="brand">n8n Export Preflight</span><span class="tag">Offline · v0.1.0</span></div></header>
+<main>
+  <section class="intro"><p class="eyebrow">Workflow migration</p><h1>Check your bundle before import.</h1><p>Compare exported workflow references with a destination inventory. Identify missing node versions, credentials, sub-workflows, variables and potential webhook conflicts. Everything runs in this browser.</p></section>
+  <div class="workspace">
+    <section class="card inputs"><h2>Inputs</h2><p class="hint">Use synthetic or sanitized exports. Files stay on your device.</p>
+      <label for="workflow">Workflow JSON <span>required</span></label>
+      <input id="workflow-file" type="file" accept=".json,application/json" multiple aria-label="Select workflow JSON files"><textarea id="workflow" spellcheck="false" placeholder="Paste a workflow object or JSON array"></textarea>
+      <label for="target">Target inventory <span>optional</span></label><input id="target-file" type="file" accept=".json,application/json" aria-label="Select target inventory JSON"><textarea id="target" spellcheck="false" placeholder="Paste the target inventory object"></textarea>
+      <div class="buttons"><button id="run">Analyze bundle</button><button id="example" class="secondary">Load example</button><button id="clear" class="text-btn">Clear</button></div>
+      <p id="error" role="alert" class="error" hidden></p>
+    </section>
+    <section class="card output"><div class="output-header"><div><h2>Migration report</h2><p class="hint" id="status" aria-live="polite">Run an analysis to see findings.</p></div><button class="secondary" id="download" disabled>Download JSON</button></div>
+      <div id="summary" class="summary"></div>
+      <div id="result" hidden><label for="severity">Filter findings</label><select id="severity"><option value="all">All severities</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="info">Information</option></select><div id="diagnostics" aria-live="polite"></div></div>
+      <div id="empty" class="empty">Your findings will appear here. Use the example to explore a migration with missing mappings.</div>
+      <aside><strong>Coverage matters.</strong> Missing target inventory categories cannot be verified. Static matching cannot ensure credential access or runtime behavior. Confirm imported IDs, dynamic expressions and routing on the target.</aside>
+    </section>
+  </div>
+  <footer>Independent open-source utility. No affiliation with n8n. No telemetry, no network calls, no expression execution.</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "credentials":[{"type":"httpHeaderAuth","id":"new-credential","name":"Synthetic header"}],
+  "workflowIds":[],
+  "nodeTypes":{
+    "n8n-nodes-base.webhook":[2],
+    "n8n-nodes-base.httpRequest":[4.1],
+    "n8n-nodes-base.executeWorkflow":[1.2],
+    "n8n-nodes-base.executeWorkflowTrigger":[1.1]
+  },
+  "variables":[],
+  "envNames":[],
+  "webhooks":[{"method":"POST","path":"demo-intake","workflowId":"existing-other-workflow"}]
+}
