@@ -14,7 +14,13 @@ npm install -g @krunal-vekariya/n8n-export-preflight@0.1.1
 n8n-export-preflight --help
 ```
 
-The original v0.1.0 CLI tarball is also available directly from the demo and can be installed locally with `npm install -g ./n8n-export-preflight-0.1.0.tgz`.
+If the npm package-name lookup is temporarily unavailable, install the verified public npm registry tarball directly:
+
+```sh
+npm install -g https://registry.npmjs.org/@krunal-vekariya/n8n-export-preflight/-/n8n-export-preflight-0.1.1.tgz
+```
+
+The original v0.1.0 CLI tarball is also available from the demo. Known v0.1.1 cosmetic issue: the CLI help header still prints v0.1.0; the npm package manifest is v0.1.1.
 
 ## Quick start
 
