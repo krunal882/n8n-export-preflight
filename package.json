@@ -1,6 +1,6 @@
 {
-  "name": "@krunal882/n8n-export-preflight",
-  "version": "0.1.0",
+  "name": "@krunal-vekariya/n8n-export-preflight",
+  "version": "0.1.1",
   "description": "Offline migration preflight for n8n workflow exports and target inventories",
   "type": "module",
   "main": "./src/index.js",

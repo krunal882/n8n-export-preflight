@@ -7,7 +7,14 @@ A dependency-free, offline migration checker for exported n8n workflows. Compare
 - [Browser checker](https://n8n-export-preflight-krunal.workspace-472288.chatgpt.site)
 - [Download the CLI tarball](https://n8n-export-preflight-krunal.workspace-472288.chatgpt.site/n8n-export-preflight-0.1.0.tgz)
 
-The tool and its MIT-licensed source are public. npm registry publication is a separate step; the tarball can be installed locally using `npm install -g ./n8n-export-preflight-0.1.0.tgz`.
+The tool and its MIT-licensed source are public. The npm distribution is [`@krunal-vekariya/n8n-export-preflight`](https://www.npmjs.com/package/@krunal-vekariya/n8n-export-preflight). To install once the version is visible in the registry:
+
+```sh
+npm install -g @krunal-vekariya/n8n-export-preflight@0.1.1
+n8n-export-preflight --help
+```
+
+The original v0.1.0 CLI tarball is also available directly from the demo and can be installed locally with `npm install -g ./n8n-export-preflight-0.1.0.tgz`.
 
 ## Quick start
 

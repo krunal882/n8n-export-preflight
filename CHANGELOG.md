@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — public npm distribution
+
+- Publish under the verified npm account, `@krunal-vekariya/n8n-export-preflight`.
+- Keep the same migration-checking functionality and CLI binary.
+
 ## 0.1.0 — initial release candidate
 
 - Offline bundle and target inventory comparison

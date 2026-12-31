@@ -1,4 +1,4 @@
-import { analyze, exitCode, type Report, type TargetInventory, type Severity } from '@krunal882/n8n-export-preflight';
+import { analyze, exitCode, type Report, type TargetInventory, type Severity } from '@krunal-vekariya/n8n-export-preflight';
 const inventory: TargetInventory = {
   credentials: [{ type: 'fake', id: 'demo' }],
   workflowIds: ['example'],
